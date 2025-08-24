@@ -229,38 +229,23 @@ p>a:first-of-type {
 
 /* Estilo do bolo importado */
 
+/* Bolo SVG */
 #cake {
     display: block;
     width: 100%;
-<<<<<<< HEAD
-    max-width: 500px;
-    /* pode aumentar até caber no cartão */
+    max-width: 450px; /* bolo maior */
     height: auto;
-    margin-top: 20px;
-    /* espaço abaixo da frase */
+    margin-top: 10px;
 }
 
-
-=======
-    /* aumenta o tamanho do bolo */
-    max-width: 320px;
-    /* limite para não ultrapassar a carta */
-    height: auto;
-    margin-top: 15px;
-    /* garante espaço abaixo da frase */
-}
-
->>>>>>> 735f9ff82ad41487dd1d21b33a43e23a1df4bf9a
 /* Garante centralização perfeita dentro da cover-inner */
 
 .cover-inner {
     display: flex;
     flex-direction: column;
-<<<<<<< HEAD
+    justify-content: flex-start; /* deixa os itens no topo */
     align-items: center;
-    justify-content: flex-start;
-    /* deixa os itens alinhados do topo para baixo */
-    padding: 20px;
+    padding: 10px;
     overflow: hidden;
     border: 4px solid #5ca0d3;
     border-radius: 4px;
@@ -270,12 +255,6 @@ p>a:first-of-type {
 }
 
 
-=======
-    justify-content: center;
-    align-items: center;
-}
-
->>>>>>> 735f9ff82ad41487dd1d21b33a43e23a1df4bf9a
 /* Estilos do projeto polaroide */
 
 .polaroid-container {

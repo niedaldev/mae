@@ -1,0 +1,415 @@
+/* Estilos do projeto de fogos de artifício (index.html) */
+
+body {
+    background-color: #111;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    height: 200vh;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+p {
+    position: absolute;
+    font: 16px Verdana;
+    color: #eee;
+    height: 25px;
+    top: 20px;
+    text-shadow: 0 0 2px white;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+p a {
+    text-decoration: none;
+    color: #aaa;
+}
+
+span {
+    font-size: 11px;
+}
+
+p>a:first-of-type {
+    font-size: 20px;
+}
+
+
+/* Estilos do projeto da carta */
+
+.card-container {
+    margin-top: 100vh;
+    perspective: 2000px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    position: relative;
+    width: 300px;
+    height: 450px;
+}
+
+.paper-texture {
+    background-color: #fff;
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 1px, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 1px, transparent 1px, transparent 3px);
+    background-size: 4px 4px;
+}
+
+
+/* Parte de dentro da carta combinando */
+
+.inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #5ca0d3;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    z-index: 0;
+    background: #e6f4fa;
+    /* Azul claro combinando */
+    background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 3px);
+    background-size: 4px 4px;
+}
+
+.inside h2 {
+    margin-top: 0;
+    color: #2b6f99;
+    /* Azul mais escuro para título */
+}
+
+
+/* Esconde o conteúdo interno por padrão */
+
+.inside h2,
+.inside p {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    /* sem delay por padrão para sumir rápido */
+}
+
+.card.open .inside h2,
+.card.open .inside p {
+    opacity: 1;
+    transition-delay: 0.2s;
+    /* espera a capa abrir igual à mensagem da parte de trás */
+}
+
+.cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left;
+    transition: transform 1s ease;
+    z-index: 1;
+}
+
+.cover-front,
+.cover-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+
+/* Estilo da capa da carta com o fundo de bolinhas */
+
+
+/* Centralizar bolo e texto dentro da capa */
+
+.cover-front {
+    background: radial-gradient(circle, rgba(255, 111, 97, 0.4) 20%, transparent 20%) 0 0, radial-gradient(circle, rgba(115, 108, 204, 0.4) 20%, transparent 20%) 40px 40px;
+    background-size: 80px 80px;
+    background-repeat: repeat;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+
+/* Nova div interna */
+
+.cover-inner {
+    background: radial-gradient(circle, rgba(255, 111, 97, 0.4) 20%, transparent 20%) 0 0, radial-gradient(circle, rgba(115, 108, 204, 0.4) 20%, transparent 20%) 40px 40px;
+    background-size: 80px 80px;
+    background-repeat: repeat;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+    /* borda igual à da capa */
+    border: 4px solid #5ca0d3;
+    /* transparente porque a capa não tem borda visível */
+    border-radius: 4px;
+    /* proporção igual em todos os lados */
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+    box-sizing: border-box;
+}
+
+
+/* Parte de trás com padrão azul claro */
+
+.cover-back {
+    background: lightblue;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.9) 3px, transparent 0);
+    background-size: 30px 30px;
+    background-position: -5px -5px;
+    background-repeat: repeat;
+    color: #333;
+    font-size: 1.1em;
+    padding: 20px;
+    text-align: center;
+    transform: rotateY(180deg);
+    border: 2px solid #5ca0d3;
+    /* Azul mais escuro combinando */
+}
+
+.card.open .cover {
+    transform: rotateY(-180deg);
+    box-shadow: -10px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.text {
+    color: #8b6a60;
+    font-weight: 300;
+    font-style: italic;
+    text-align: center;
+    margin-top: 0.5rem;
+    /* tamanho responsivo e proporcional à carta */
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+}
+
+.text h1 {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    margin: 0;
+}
+
+.name {
+    font-size: clamp(0.8rem, 1.8vw, 1rem);
+    font-weight: 600;
+    margin: 0;
+}
+
+
+/* Estilo do bolo importado */
+
+#cake {
+    display: block;
+    width: 100%;
+<<<<<<< HEAD
+    max-width: 500px;
+    /* pode aumentar até caber no cartão */
+    height: auto;
+    margin-top: 20px;
+    /* espaço abaixo da frase */
+}
+
+
+=======
+    /* aumenta o tamanho do bolo */
+    max-width: 320px;
+    /* limite para não ultrapassar a carta */
+    height: auto;
+    margin-top: 15px;
+    /* garante espaço abaixo da frase */
+}
+
+>>>>>>> 735f9ff82ad41487dd1d21b33a43e23a1df4bf9a
+/* Garante centralização perfeita dentro da cover-inner */
+
+.cover-inner {
+    display: flex;
+    flex-direction: column;
+<<<<<<< HEAD
+    align-items: center;
+    justify-content: flex-start;
+    /* deixa os itens alinhados do topo para baixo */
+    padding: 20px;
+    overflow: hidden;
+    border: 4px solid #5ca0d3;
+    border-radius: 4px;
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+    box-sizing: border-box;
+}
+
+
+=======
+    justify-content: center;
+    align-items: center;
+}
+
+>>>>>>> 735f9ff82ad41487dd1d21b33a43e23a1df4bf9a
+/* Estilos do projeto polaroide */
+
+.polaroid-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.polaroid-card {
+    aspect-ratio: 3 / 2;
+    border: 4px solid #fff;
+    background-color: #fff;
+    position: relative;
+    transition: 0.15s ease;
+    cursor: pointer;
+    padding: 5% 5% 15% 5%;
+    width: 90%;
+    height: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.polaroid-image {
+    width: 100%;
+    border: 4px solid;
+    background-color: #eee;
+    aspect-ratio: 1 / 1;
+    position: relative;
+}
+
+.browser-warning {
+    margin-bottom: 4rem;
+}
+
+@supports (aspect-ratio: 1 / 1) {
+    .browser-warning {
+        display: none;
+    }
+}
+
+/* Texto colorido Feliz Aniversário na capa */
+.rainbow-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 5px;
+    /* espaço entre texto e bolo */
+}
+
+.rainbow-text .line {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    /* espaço entre letras */
+}
+
+.rainbow-text span {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: bold;
+}
+
+
+/* Cores diferentes para cada letra */
+.rainbow-text span:nth-child(1) {
+    color: #ff4d4d;
+}
+
+.rainbow-text span:nth-child(2) {
+    color: #ff944d;
+}
+
+.rainbow-text span:nth-child(3) {
+    color: #ffe14d;
+}
+
+.rainbow-text span:nth-child(4) {
+    color: #80ff4d;
+}
+
+.rainbow-text span:nth-child(5) {
+    color: #4dffdb;
+}
+
+.rainbow-text span:nth-child(6) {
+    color: #4d94ff;
+}
+
+.rainbow-text span:nth-child(7) {
+    color: #b84dff;
+}
+
+.rainbow-text span:nth-child(8) {
+    color: #ff4da6;
+}
+
+.rainbow-text span:nth-child(9) {
+    color: #ff704d;
+}
+
+.rainbow-text span:nth-child(10) {
+    color: #ffcc4d;
+}
+
+.rainbow-text span:nth-child(11) {
+    color: #99ff4d;
+}
+
+.rainbow-text span:nth-child(12) {
+    color: #4dffd1;
+}
+
+.rainbow-text span:nth-child(13) {
+    color: #4d4dff;
+}
+
+.rainbow-text span:nth-child(14) {
+    color: #a64dff;
+}
+
+.rainbow-text span:nth-child(15) {
+    color: #ff4de0;
+}
+
+.rainbow-text span:nth-child(16) {
+    color: #ff4d4d;
+}
+
+.rainbow-text span:nth-child(17) {
+    color: #ff944d;
+}
+
+.rainbow-text span:nth-child(18) {
+    color: #ffe14d;
+}

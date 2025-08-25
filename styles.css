@@ -231,13 +231,12 @@ p>a:first-of-type {
 
 /* Bolo SVG */
 #cake {
-    display: block;
-    width: 100%;
-    max-width: 450px;
-    /* bolo maior */
-    height: auto;
-    margin-top: 10px;
+  width: 300px;
+  height: 250px;   /* altura fixa em px */
+  object-fit: contain; /* mantém proporção */
+  flex-shrink: 0;  /* impede reduzir */
 }
+
 
 /* Garante centralização perfeita dentro da cover-inner */
 
@@ -246,7 +245,8 @@ p>a:first-of-type {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 50px; /* aumenta para descer o texto */
+    padding-top: 50px;
+    /* aumenta para descer o texto */
 }
 
 

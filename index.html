@@ -9,6 +9,10 @@
 </head>
 
 <body>
+    <audio id="bg-music" loop>
+        <source src="musica/Instrumental.mp3" type="audio/mpeg">
+    </audio>
+
 
     <canvas id="c"></canvas>
     <p>De seus filhos amados
@@ -497,10 +501,15 @@
             ctx.font = opts.charSize + 'px Verdana';
         });
 
-        // Script para abrir a carta ao clicar
+        // Script para abrir a carta ao clicar + iniciar música
         const cardContainer = document.getElementById('birthdayCard');
+        const music = document.getElementById('bg-music');
+
         cardContainer.addEventListener('click', () => {
             cardContainer.querySelector('.card').classList.toggle('open');
+            if (music.paused) {
+                music.play();
+            }
         });
     </script>
 </body>

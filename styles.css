@@ -278,11 +278,16 @@ p>a:first-of-type {
 
 .polaroid-image {
     width: 100%;
-    border: 4px solid;
-    background-color: #eee;
+    border: 4px solid #180f0f;
     aspect-ratio: 1 / 1;
     position: relative;
+
+    background-image: url("niver.jpg");
+    background-size: cover;   /* cobre todo o quadrado */
+    background-position: center; /* centraliza a foto */
+    background-repeat: no-repeat;
 }
+
 
 .browser-warning {
     margin-bottom: 4rem;
